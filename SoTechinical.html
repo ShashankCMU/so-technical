@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Late Late Show Gift with S#</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #1a1a1a, #0a0a0a);
+      color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .quiz-container {
+      background: rgba(30, 30, 30, 0.9);
+      border: 1px solid #333;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.2);
+      width: 90%;
+      max-width: 600px;
+      padding: 30px;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      color: #ff99cc;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 1.8rem;
+    }
+    h1 s {
+      color: #777;
+      text-decoration-color: #777;
+    }
+
+    h2 {
+      color: #f6b2c0;
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+
+    .subtitle {
+      color: #bbb;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .question {
+      font-size: 1.1rem;
+      margin: 20px 0;
+      color: #f9f9f9;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    button.option {
+      padding: 10px;
+      border: 2px solid #ff66a3;
+      border-radius: 12px;
+      background: #1c1c1c;
+      color: #f5f5f5;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+    button.option:hover {
+      background: #2a2a2a;
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.2);
+    }
+    button.correct {
+      background-color: #2e7d32 !important;
+      border-color: #66bb6a;
+      color: #d0ffd5;
+    }
+    button.wrong {
+      background-color: #8b0000 !important;
+      border-color: #ff5c8d;
+      color: #ffd6e0;
+    }
+
+    .next-btn, .start-btn {
+      margin-top: 25px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff66a3, #ff3399);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+    }
+    .next-btn:hover, .start-btn:hover {
+      background: linear-gradient(90deg, #ff85b3, #ff4da6);
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .hearts {
+      font-size: 2rem;
+      margin-top: 15px;
+      animation: float 2s infinite ease-in-out alternate;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-10px); }
+    }
+
+    .fade-out {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container fade-in" id="quiz">
+    <h1>The Late Late <s>Show</s> Gift with S#</h1>
+    <button class="next-btn" onclick="nextIntro()">Next ➡️</button>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        round: "Round 1: Memories",
+        questions: [
+          { question: "Where did we go on our first trip this year?", options: ["Paris", "Hawaii", "New York", "Tokyo"], answer: 1 },
+          { question: "What movie did we watch together on our anniversary?", options: ["Inception", "La La Land", "Titanic", "The Notebook"], answer: 3 },
+          { question: "Who forgot the umbrella on our rainy day date?", options: ["Me", "You", "Both", "Neither"], answer: 0 }
+        ]
+      },
+      {
+        round: "Round 2: Foodie Love",
+        questions: [
+          { question: "Our favorite restaurant this year?", options: ["Olive Garden", "Cheesecake Factory", "Sushi Place", "Italian Bistro"], answer: 2 },
+          { question: "The dessert you loved the most?", options: ["Brownie", "Cheesecake", "Ice cream", "Tiramisu"], answer: 1 },
+          { question: "Who cooks breakfast more often?", options: ["Me", "You", "We take turns", "Uber Eats"], answer: 2 }
+        ]
+      },
+      {
+        round: "Round 3: Adventures",
+        questions: [
+          { question: "Which hike did we complete together?", options: ["Angel’s Landing", "Half Dome", "Runyon Canyon", "Mt. Baldy"], answer: 2 },
+          { question: "Who drove on our road trip?", options: ["You", "Me", "Both", "Uber driver"], answer: 1 },
+          { question: "Which beach did we visit?", options: ["Santa Monica", "Venice", "Laguna", "Malibu"], answer: 3 }
+        ]
+      },
+      {
+        round: "Round 4: Little Things",
+        questions: [
+          { question: "What was our weekend binge show?", options: ["Friends", "The Office", "Modern Family", "Suits"], answer: 0 },
+          { question: "Who takes longer to get ready?", options: ["Me", "You", "Equal", "Depends"], answer: 1 },
+          { question: "Our song of the year?", options: ["Perfect", "Photograph", "Shallow", "A Thousand Years"], answer: 0 }
+        ]
+      },
+      {
+        round: "Round 5: Us ❤️",
+        questions: [
+          { question: "How long have we been married?", options: ["1 year", "2 years", "3 years", "4 years"], answer: 1 },
+          { question: "Favorite moment this year?", options: ["Trip", "Movie night", "Surprise gift", "All of them"], answer: 3 },
+          { question: "What do I love most about you?", options: ["Smile", "Kindness", "Everything", "Eyes"], answer: 2 }
+        ]
+      }
+    ];
+
+    let currentRound = 0;
+    let currentQuestion = 0;
+    let introStep = 0;
+    const quizContainer = document.getElementById("quiz");
+
+    function fadeTransition(newContent) {
+      quizContainer.classList.add("fade-out");
+      setTimeout(() => {
+        quizContainer.innerHTML = newContent;
+        quizContainer.classList.remove("fade-out");
+        quizContainer.classList.add("fade-in");
+      }, 500);
+    }
+
+    function nextIntro() {
+      introStep++;
+      if (introStep === 1) {
+        fadeTransition(`
+          <h2>Time to relive some memories 💭</h2>
+          <button class="next-btn" onclick="nextIntro()">Next ➡️</button>
+        `);
+      } else if (introStep === 2) {
+        fadeTransition(`
+          <h2>JK, Trivia time 😄</h2>
+          <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+        `);
+      }
+    }
+
+    function startQuiz() {
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const roundData = quizData[currentRound];
+      const qData = roundData.questions[currentQuestion];
+      fadeTransition(`
+        <h2>${roundData.round}</h2>
+        <div class="question">${qData.question}</div>
+        <div class="options">
+          ${qData.options.map((opt, i) => `<button class="option" onclick="selectOption(${i}, this)">${opt}</button>`).join('')}
+        </div>
+      `);
+    }
+
+    function selectOption(selected, button) {
+      const correct = quizData[currentRound].questions[currentQuestion].answer;
+      const optionButtons = document.querySelectorAll(".option");
+
+      if (selected === correct) {
+        button.classList.add("correct");
+        optionButtons.forEach(btn => btn.disabled = true);
+        setTimeout(() => nextQuestion(), 1000);
+      } else {
+        button.classList.add("wrong");
+        setTimeout(() => button.classList.remove("wrong"), 700);
+      }
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < quizData[currentRound].questions.length) {
+        loadQuestion();
+      } else {
+        currentRound++;
+        currentQuestion = 0;
+        if (currentRound < quizData.length) {
+          fadeTransition(`
+            <h2>🎉 ${quizData[currentRound - 1].round} Complete!</h2>
+            <button class="next-btn" onclick="loadQuestion()">Next Round ➡️</button>
+          `);
+        } else {
+          showResult();
+        }
+      }
+    }
+
+    function showResult() {
+      fadeTransition(`
+        <h2>💖 Happy Anniversary! 💖</h2>
+        <p>You got them all — because you always do 💕</p>
+        <div class="hearts">💕 💞 💕</div>
+        <p>You're the best thing that ever happened to me.</p>
+      `);
+    }
+  </script>
+</body>
+</html>
